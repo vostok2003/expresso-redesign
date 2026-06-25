@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --color-brand:         #8F3BB8;
+  --color-brand-hover:   #7A2EA7;
+  --color-brand-accent:  #C56EFF;
+  --color-brand-light:   #F5EEFF;
+  --color-brand-bg:      #FCFBFF;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-border:  #ECE7F7;
+  --color-text:          #111827;
+  --color-muted:         #6B7280;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #FCFBFF;
+  color: #111827;
+  overflow-x: hidden;
+}
+
+/* Gradient accent text */
+.accent-text {
+  background: linear-gradient(135deg, #8F3BB8 0%, #C56EFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: #FCFBFF; }
+::-webkit-scrollbar-thumb { background: #ECE7F7; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #C56EFF; }
+
+/* Selection */
+::selection { background: rgba(143,59,184,0.10); color: #5B21B6; }
+
+/* Hero grid responsive */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 48px !important;
+    padding-top: 100px !important;
+  }
+}
+
+/* Navbar outer padding responsive */
+@media (max-width: 768px) {
+  .navbar-outer {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .hero-container {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+/* Noise texture overlay — 1% opacity */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.012'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}

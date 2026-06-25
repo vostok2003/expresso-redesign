@@ -1,0 +1,7 @@
+export { default }                     from './Hero'
+export { default as HeroContent }      from './HeroContent'
+export { default as HeroVisual }       from './HeroVisual'
+export { default as FocusJourney }     from './FocusJourney'
+export { default as CTAButtons }       from './CTAButtons'
+export { default as TrustBadges }      from './TrustBadges'
+export { default as ScrollIndicator }  from './ScrollIndicator'
